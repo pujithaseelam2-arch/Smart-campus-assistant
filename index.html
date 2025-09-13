@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus AI Chatbot</title>
+  <link rel="stylesheet" href="style.CSS">
+</head>
+<body>
+  <div class="app">
+    <aside class="panel" id="leftPanel">
+      <div class="brand">
+        <div class="logo">CU</div>
+        <div>
+          <h1>Campus Info Chatbot</h1>
+          <p class="lead">Ask about schedules, dining, library, facilities, & admin procedures.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:10px">
+        <div class="kb-search">
+          <input id="kbSearch" placeholder="Search knowledge base (eg. exam schedule, library hours)" aria-label="Search KB">
+          <button class="chip" id="kbClear">Clear</button>
+        </div>
+
+        <div class="chip-list" id="topicChips">
+          <div class="chip" data-q="class schedule">Class Schedule</div>
+          <div class="chip" data-q="dining hours">Dining & Cafeteria</div>
+          <div class="chip" data-q="library hours">Library Services</div>
+          <div class="chip" data-q="parking">Facilities & Parking</div>
+          <div class="chip" data-q="transcript">Administrative Procedures</div>
+        </div>
+
+        <div class="quick">
+          <div class="section-title">Quick links</div>
+          <div class="kb-item" data-q="today's events">Today's Events & Notices</div>
+          <div class="kb-item" data-q="final exam schedule">Final Exam Schedule</div>
+          <div class="kb-item" data-q="renew library book">How to Renew Library Books</div>
+        </div>
+
+        <div class="section-title">Sample FAQs</div>
+        <div class="kb-item" data-q="how to apply for transcript">How to apply for transcript</div>
+        <div class="kb-item" data-q="meal plan options">Meal plan options</div>
+        <div class="kb-item" data-q="reserve study room">Reserve a study room</div>
+
+      </div>
+    </aside>
+
+    <main class="chat-wrap">
+      <div class="chat-card" role="main">
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <div class="composer" style="flex-direction:column">
+          <div style="display:flex;gap:8px;align-items:center">
+            <textarea id="input" placeholder="Type your question (eg. 'When is the next convocation?')" aria-label="Chat input"></textarea>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <button id="sendBtn">Send</button>
+              <button class="btn-ghost" id="clearBtn">Clear</button>
+            </div>
+          </div>
+
+          <div class="suggestions" id="suggestions">
+            <div class="suggest">Show class schedule</div>
+            <div class="suggest">Library hours</div>
+            <div class="suggest">Today's menu</div>
+            <div class="suggest">Parking permit</div>
+          </div>
+
+          <div class="footer-actions">
+            <button class="btn-ghost" id="exportBtn">Export chat</button>
+            <div class="small">AI is simulated client-side — replace with your API for real LLM.</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
